@@ -1,0 +1,846 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BGC System | School Information{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #202033;
+            --navy-light: #303047;
+            --lime: #d5f47d;
+            --lime-dark: #b9dc61;
+            --text: #29283c;
+            --muted: #92919f;
+            --border: #eeedf0;
+            --workspace: #f5f6f2;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            min-height: 100vh;
+            background: var(--workspace);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* MAIN APP LAYOUT */
+
+        .app-shell {
+            display: flex;
+            gap: 18px;
+            width: 100%;
+            max-width: 1800px;
+            min-height: calc(100vh - 32px);
+            margin: 0 auto;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            min-width: 245px;
+            min-height: calc(100vh - 32px);
+            padding: 25px 17px 18px;
+            display: flex;
+            flex-direction: column;
+            background: var(--navy);
+            color: white;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(32, 32, 51, .09);
+        }
+
+        /* BRANDING */
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 5px 9px 25px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: var(--lime);
+            color: var(--navy);
+            font-size: 21px;
+        }
+
+        .brand-name {
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -.4px;
+        }
+
+        .brand-subtitle {
+            color: var(--lime);
+            font-size: 10px;
+            margin-top: 4px;
+            font-weight: 600;
+            letter-spacing: .8px;
+        }
+
+        /* SIDEBAR MENU */
+
+        .sidebar-section-label {
+            padding: 0 11px;
+            margin: 0 0 10px;
+            color: #858497;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            color: #c3c2ce;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 11px;
+            transition: .2s ease;
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            font-size: 17px;
+            text-align: center;
+        }
+
+        .sidebar-link:hover {
+            background: var(--navy-light);
+            color: white;
+            transform: translateX(2px);
+        }
+
+        .sidebar-link.active {
+            background: var(--lime);
+            color: var(--navy);
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(213, 244, 125, .12);
+        }
+
+        /* BOTTOM PROMOTIONAL CARD */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 25px 1px 2px;
+        }
+
+        .sidebar-promo {
+            position: relative;
+            min-height: 164px;
+            padding: 37px 15px 16px;
+            overflow: visible;
+            background: var(--lime);
+            border-radius: 18px;
+            color: var(--navy);
+            isolation: isolate;
+        }
+
+        .sidebar-promo::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 68%;
+            height: 43%;
+            background: rgba(255,255,255,.88);
+            border-radius: 0 85% 0 18px;
+            z-index: -1;
+        }
+
+        .promo-arrow {
+            position: absolute;
+            top: -23px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 51px;
+            height: 51px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: var(--navy);
+            border: 4px solid var(--navy);
+            border-radius: 50%;
+            font-size: 21px;
+            box-shadow: 0 3px 7px rgba(0,0,0,.12);
+            z-index: 3;
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+            max-width: 170px;
+        }
+
+        .promo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            margin-bottom: 8px;
+            color: #536b2e;
+            font-size: 24px;
+        }
+
+        .promo-title {
+            max-width: 155px;
+            margin: 0 0 6px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .promo-description {
+            max-width: 150px;
+            margin: 0;
+            color: #525a40;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .promo-decoration {
+            position: absolute;
+            top: 40px;
+            right: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            width: 31px;
+            z-index: 1;
+        }
+
+        .promo-decoration span {
+            display: block;
+            height: 5px;
+            width: 100%;
+            background: rgba(104, 128, 52, .22);
+            border-radius: 10px;
+        }
+
+        .promo-decoration span:nth-child(2) {
+            width: 85%;
+        }
+
+        .promo-decoration span:nth-child(3) {
+            width: 95%;
+        }
+
+        .promo-decoration span:nth-child(4) {
+            width: 75%;
+        }
+
+        .promo-decoration span:last-child {
+            width: 27px;
+            height: 25px;
+            border-radius: 4px;
+            background: rgba(104, 128, 52, .30);
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 9px 12px 5px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            min-height: 65px;
+            margin-bottom: 19px;
+        }
+
+        .page-heading h2 {
+            color: var(--navy);
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -.5px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-search {
+            position: relative;
+        }
+
+        .topbar-search i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9998a4;
+            font-size: 14px;
+        }
+
+        .topbar-search input {
+            width: 210px;
+            height: 39px;
+            padding: 0 13px 0 37px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .topbar-search input:focus {
+            border-color: var(--lime-dark);
+            box-shadow: 0 0 0 3px rgba(213, 244, 125, .2);
+        }
+
+        .topbar-profile {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--lime);
+            font-size: 16px;
+        }
+
+        /* CONTENT AREA */
+
+        .content-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* GENERAL CARDS */
+
+        .card,
+        .custom-card {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 3px 10px rgba(32, 32, 51, .035);
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--lime);
+            border-color: var(--lime);
+            color: var(--navy);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: var(--lime-dark);
+            border-color: var(--lime-dark);
+            color: var(--navy);
+        }
+
+        .btn-secondary {
+            background: #f0f0f3;
+            border-color: #e5e5eb;
+            color: #555467;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e5eb;
+            color: var(--navy);
+        }
+
+        /* TABLES */
+
+        .table-responsive {
+            border-radius: 11px;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+            font-size: 12px;
+        }
+
+        .table thead th {
+            padding: 13px 14px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table thead th:first-child {
+            border-top-left-radius: 9px;
+        }
+
+        .table thead th:last-child {
+            border-top-right-radius: 9px;
+        }
+
+        .table tbody td {
+            padding: 12px 14px;
+            color: #555467;
+            border-color: #f0f0f0;
+        }
+
+        .table tbody tr:hover {
+            background: #fafbf6;
+        }
+
+        /* ACTION BUTTONS */
+
+        .btn-edit {
+            background: #edf5d9;
+            color: #637e2e;
+            border: 1px solid #e0edc2;
+        }
+
+        .btn-edit:hover {
+            background: #dcebb8;
+            color: #4c6520;
+        }
+
+        .btn-delete {
+            background: #fff0ef;
+            color: #c35b58;
+            border: 1px solid #f8dfdd;
+        }
+
+        .btn-delete:hover {
+            background: #f9dedd;
+            color: #a94340;
+        }
+
+        /* FORM ELEMENTS */
+
+        .form-control,
+        .form-select {
+            min-height: 40px;
+            border: 1px solid #e5e5e9;
+            border-radius: 9px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--lime-dark);
+            box-shadow: 0 0 0 3px rgba(213, 244, 125, .2);
+        }
+
+        .form-label {
+            color: #444356;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            gap: 5px;
+            margin-bottom: 0;
+        }
+
+        .pagination .page-link {
+            min-width: 33px;
+            min-height: 33px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e9e9e9;
+            border-radius: 8px !important;
+            background: white;
+            color: #555467;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .pagination .page-item.active .page-link {
+            background: var(--lime);
+            border-color: var(--lime);
+            color: var(--navy);
+        }
+
+        .pagination .page-link:hover {
+            background: #f1f5e6;
+            color: var(--navy);
+        }
+
+        /* ALERTS */
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 14px 0 5px;
+            color: #a2a1aa;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 992px) {
+            body {
+                padding: 12px;
+            }
+
+            .app-shell {
+                min-height: calc(100vh - 24px);
+                gap: 12px;
+            }
+
+            .sidebar {
+                width: 215px;
+                min-width: 215px;
+                min-height: calc(100vh - 24px);
+                padding: 22px 13px 16px;
+            }
+
+            .main-content {
+                padding: 8px 5px;
+            }
+
+            .sidebar-promo {
+                min-height: 155px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .promo-decoration {
+                right: 9px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .app-shell {
+                flex-direction: column;
+                min-height: calc(100vh - 20px);
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 14px;
+                border-radius: 17px;
+            }
+
+            .sidebar-brand {
+                padding-bottom: 13px;
+                margin-bottom: 13px;
+            }
+
+            .sidebar-section-label {
+                display: none;
+            }
+
+            .sidebar-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-link {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .sidebar-link i {
+                width: auto;
+            }
+
+            .sidebar-bottom {
+                padding: 25px 2px 5px;
+            }
+
+            .sidebar-promo {
+                min-height: 130px;
+                max-width: 100%;
+            }
+
+            .promo-content {
+                max-width: 75%;
+            }
+
+            .main-content {
+                padding: 8px 2px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .topbar-search {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-heading h2 {
+                font-size: 20px;
+            }
+
+            .topbar {
+                min-height: 50px;
+            }
+
+            .topbar-profile {
+                width: 35px;
+                height: 35px;
+            }
+
+            .sidebar-link {
+                flex: 1 1 100%;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <!-- BRANDING -->
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <div>
+                <div class="brand-name">BGC System</div>
+                <div class="brand-subtitle">School Information</div>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="sidebar-section-label">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'dashboard' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="{% url 'student_list' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'student_list' or request.resolver_match.url_name == 'student_create' or request.resolver_match.url_name == 'student_update' or request.resolver_match.url_name == 'student_delete' %}active{% endif %}">
+
+                <i class="bi bi-people-fill"></i>
+                <span>Students</span>
+
+            </a>
+
+
+            <a href="{% url 'teacher_list' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_add' or request.resolver_match.url_name == 'teacher_edit' or request.resolver_match.url_name == 'teacher_delete' %}active{% endif %}">
+
+                <i class="bi bi-person-workspace"></i>
+                <span>Teachers</span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- BOTTOM PROMOTIONAL CARD -->
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-promo">
+
+                <div class="promo-arrow">
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+                <div class="promo-decoration">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="promo-content">
+
+                    <div class="promo-icon">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+
+                    <h5 class="promo-title">
+                        Your School, Better Organized.
+                    </h5>
+
+                    <p class="promo-description">
+                        Student and teacher records, all in one place.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                {% block heading %}
+                <h2>Dashboard</h2>
+                {% endblock %}
+
+                {% block subtitle %}
+                {% endblock %}
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search records...">
+                </div>
+
+                <div class="topbar-profile">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content-area">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            Copyright © BGC System - School Information 2026
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

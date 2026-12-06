@@ -1,0 +1,259 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}{{ title }} | BGC System{% endblock %}
+
+{% block heading %}{% endblock %}
+{% block subtitle %}{% endblock %}
+
+{% block content %}
+
+<style>
+    .student-form-wrapper {
+        max-width: 760px;
+        margin: 25px auto;
+    }
+
+    .student-form-card {
+        background: #ffffff;
+        border: 1px solid #eeeaf5;
+        border-radius: 16px;
+        padding: 35px 40px;
+        box-shadow: 0 4px 18px rgba(32, 32, 51, 0.05);
+    }
+
+    .student-form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .student-form-header .header-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eee8ff;
+        color: #8062c9;
+        border-radius: 15px;
+        font-size: 25px;
+    }
+
+    .student-form-header h4 {
+        color: #202033;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .student-form-header p {
+        color: #9996a8;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    .student-form .form-label {
+        color: #343348;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .student-form .form-control {
+        height: 44px;
+        border: 1px solid #e5e1ed;
+        border-radius: 9px;
+        padding: 10px 13px;
+        color: #343348;
+        font-size: 13px;
+        box-shadow: none;
+        transition: 0.2s ease;
+    }
+
+    .student-form .form-control:focus {
+        border-color: #8062c9;
+        box-shadow: 0 0 0 3px rgba(128, 98, 201, 0.12);
+    }
+
+    .student-form .form-control::placeholder {
+        color: #aaa7b5;
+    }
+
+    .student-form .optional-label {
+        color: #9996a8;
+        font-size: 11px;
+        font-weight: 400;
+    }
+
+    .student-form .field-error {
+        color: #dc3545;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .student-form-divider {
+        border-color: #eeeaf5;
+        margin: 30px 0 22px;
+    }
+
+    .student-form-actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .student-form-actions .btn {
+        min-width: 125px;
+        height: 40px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .student-cancel-btn {
+        background: #ffffff;
+        color: #555368;
+        border: 1px solid #e5e1ed;
+    }
+
+    .student-cancel-btn:hover {
+        background: #f7f5fb;
+        color: #343348;
+        border-color: #d5cbe8;
+    }
+
+    .student-save-btn {
+        background: #8062c9;
+        color: #ffffff;
+        border: 1px solid #8062c9;
+    }
+
+    .student-save-btn:hover {
+        background: #6e50b5;
+        border-color: #6e50b5;
+        color: #ffffff;
+    }
+
+    @media (max-width: 576px) {
+        .student-form-wrapper {
+            margin: 10px auto;
+        }
+
+        .student-form-card {
+            padding: 25px 18px;
+        }
+
+        .student-form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .student-form-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="student-form-wrapper">
+
+    <div class="student-form-card">
+
+        <!-- FORM HEADER -->
+
+        <div class="student-form-header">
+
+            <div class="header-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <h4>Student Information</h4>
+
+            <p>Please provide the required information for the student.</p>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form method="POST" class="student-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger small">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="row g-4">
+
+                {% for field in form %}
+
+                    <div class="col-md-6">
+
+                        <label for="{{ field.id_for_label }}"
+                               class="form-label">
+
+                            {{ field.label }}
+
+                            {% if field.field.required %}
+                                <span class="text-danger">*</span>
+                            {% else %}
+                                <span class="optional-label">(Optional)</span>
+                            {% endif %}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="field-error">
+                                {% for error in field.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <hr class="student-form-divider">
+
+            <div class="student-form-actions">
+
+                <a href="{% url 'student_list' %}"
+                   class="btn student-cancel-btn">
+
+                    <i class="bi bi-x-lg"></i>
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn student-save-btn">
+
+                    <i class="bi bi-check-lg"></i>
+                    Save Student
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

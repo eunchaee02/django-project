@@ -1,0 +1,1412 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}Overview | BGC System{% endblock %}
+
+{% block heading %}
+<div class="dashboard-heading">
+    <h2>OVERVIEW</h2>
+    <p>Here's an overview of your school's records and activities.</p>
+</div>
+{% endblock %}
+
+{% block subtitle %}{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+/* =====================================
+   DASHBOARD MAIN LAYOUT
+===================================== */
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    height: calc(100vh - 175px);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.dashboard-heading h2 {
+    color: #202033;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.dashboard-heading p {
+    color: #92919f;
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+.stat-card {
+    min-height: 100px;
+    padding: 15px 18px;
+    background: #ffffff;
+    border: 1px solid #ebebe6;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    box-shadow: 0 3px 10px rgba(32, 32, 51, .035);
+    transition: .2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(32, 32, 51, .07);
+}
+
+.stat-label {
+    color: #858493;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    margin-bottom: 7px;
+}
+
+.stat-number {
+    color: #202033;
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.stat-description {
+    color: #a1a0aa;
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+.stat-icon.students {
+    background: #eef5d9;
+    color: #718c35;
+}
+
+.stat-icon.teachers {
+    background: #e9f0ed;
+    color: #4e8069;
+}
+
+.stat-icon.records {
+    background: #f0edf8;
+    color: #8062c9;
+}
+
+
+/* =====================================
+   MAIN DASHBOARD GRID
+===================================== */
+
+.dashboard-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, .85fr);
+    gap: 13px;
+    align-items: stretch;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    min-height: 0;
+
+    background: #ffffff;
+    border: 1px solid #ebebe6;
+    border-radius: 13px;
+    padding: 16px 17px;
+
+    box-shadow: 0 3px 10px rgba(32, 32, 51, .035);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.panel-title {
+    color: #202033;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.panel-subtitle {
+    color: #9998a4;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.panel-heading-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef5d9;
+    color: #718c35;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   LEFT PANEL - ANALYTICS
+===================================== */
+
+.analytics-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.analytics-content {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+    min-height: 145px;
+}
+
+.analytics-chart-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.analytics-donut {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+
+    background: #ecece7;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.analytics-donut::before {
+    content: "";
+    position: absolute;
+    width: 91px;
+    height: 91px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.donut-center {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.donut-number {
+    color: #202033;
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.donut-label {
+    color: #9998a4;
+    font-size: 9px;
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.analytics-details {
+    min-width: 0;
+}
+
+.analytics-detail-title {
+    color: #202033;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.analytics-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+}
+
+.legend-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legend-name {
+    color: #777684;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.legend-value {
+    color: #202033;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.analytics-divider {
+    height: 1px;
+    background: #efefeb;
+    margin: 11px 0;
+}
+
+.analytics-summary {
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #f5f7ef;
+    color: #737b5b;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   RECENTLY ADDED RECORDS
+===================================== */
+
+.recent-section {
+    border-top: 1px solid #efefeb;
+    margin-top: 10px;
+    padding-top: 12px;
+    flex: 1;
+    min-height: 0;
+}
+
+.recent-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.recent-title {
+    color: #202033;
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.recent-caption {
+    color: #9998a4;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.recent-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 9px 10px;
+
+    background: #fafbf7;
+    border: 1px solid #eceee5;
+    border-radius: 9px;
+}
+
+.recent-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+    background: #eaf2d5;
+    color: #637e2e;
+    font-size: 15px;
+}
+
+.recent-avatar.teacher {
+    background: #e9f0ed;
+    color: #4e8069;
+}
+
+.recent-info {
+    min-width: 0;
+}
+
+.recent-name {
+    color: #29283c;
+    font-size: 11px;
+    font-weight: 800;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-description {
+    color: #9998a4;
+    font-size: 10px;
+    margin-top: 3px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-type {
+    color: #718c35;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.recent-empty {
+    grid-column: 1 / -1;
+    padding: 13px;
+    background: #fafbf7;
+    border-radius: 9px;
+    color: #9998a4;
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* =====================================
+   RIGHT PANEL - CALENDAR
+===================================== */
+
+.calendar-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 16px;
+    overflow: hidden;
+}
+
+.calendar-panel .panel-heading {
+    margin-bottom: 8px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.calendar-month {
+    color: #202033;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.calendar-nav-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.calendar-nav-btn {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e9e9e4;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #555467;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.calendar-nav-btn:hover {
+    background: #eef5d9;
+    border-color: #d9e9ae;
+    color: #52682a;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+    text-align: center;
+}
+
+.calendar-weekday {
+    color: #9998a4;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 0;
+}
+
+.calendar-day {
+    min-height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+    color: #555467;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendar-day.empty {
+    pointer-events: none;
+}
+
+.calendar-day.today {
+    background: #d5f47d;
+    color: #202033;
+    font-weight: 800;
+}
+
+.calendar-day:not(.empty):not(.today):hover {
+    background: #f1f5e6;
+    color: #52682a;
+}
+
+.calendar-today-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 9px;
+    padding: 8px 10px;
+
+    border-radius: 8px;
+    background: #f5f7ef;
+    color: #69794a;
+    font-size: 10px;
+}
+
+.calendar-today-note i {
+    font-size: 14px;
+    color: #718c35;
+}
+
+
+/* =====================================
+   QUICK ACTIONS - INSIDE CALENDAR
+===================================== */
+
+.quick-actions-section {
+    border-top: 1px solid #efefeb;
+    margin-top: 13px;
+    padding-top: 12px;
+}
+
+.quick-actions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.quick-actions-title {
+    color: #202033;
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.quick-actions-caption {
+    color: #9998a4;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.quick-action {
+    min-width: 0;
+    min-height: 67px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 8px 4px;
+
+    background: #fafbf7;
+    border: 1px solid #eceee5;
+    border-radius: 10px;
+
+    color: #637e2e;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.quick-action:hover {
+    background: #f1f6e5;
+    border-color: #d8e8aa;
+    transform: translateY(-2px);
+    color: #52682a;
+}
+
+.quick-action-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.quick-action-name {
+    color: #29283c;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .dashboard-main-grid {
+        grid-template-columns: minmax(0, 1.3fr) minmax(260px, .9fr);
+    }
+
+    .analytics-content {
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .analytics-donut {
+        width: 115px;
+        height: 115px;
+    }
+
+    .analytics-donut::before {
+        width: 79px;
+        height: 79px;
+    }
+
+    .recent-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 850px) {
+
+    .dashboard-content {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .dashboard-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-panel,
+    .calendar-panel {
+        overflow: visible;
+    }
+
+    .analytics-content {
+        grid-template-columns: 150px minmax(0, 1fr);
+    }
+
+    .analytics-donut {
+        width: 132px;
+        height: 132px;
+    }
+
+    .analytics-donut::before {
+        width: 91px;
+        height: 91px;
+    }
+
+    .recent-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-height: 88px;
+    }
+
+    .analytics-content {
+        grid-template-columns: 1fr;
+    }
+
+    .recent-list {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-content">
+
+
+    <!-- =================================
+         STATISTICS
+    ================================== -->
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+
+            <div>
+                <div class="stat-label">TOTAL STUDENTS</div>
+                <div class="stat-number">{{ student_count }}</div>
+                <div class="stat-description">
+                    Registered student records
+                </div>
+            </div>
+
+            <div class="stat-icon students">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div>
+                <div class="stat-label">TOTAL TEACHERS</div>
+                <div class="stat-number">{{ teacher_count }}</div>
+                <div class="stat-description">
+                    Registered teacher records
+                </div>
+            </div>
+
+            <div class="stat-icon teachers">
+                <i class="bi bi-person-workspace"></i>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div>
+                <div class="stat-label">TOTAL RECORDS</div>
+                <div class="stat-number">
+                    {{ student_count|add:teacher_count }}
+                </div>
+                <div class="stat-description">
+                    Combined school records
+                </div>
+            </div>
+
+            <div class="stat-icon records">
+                <i class="bi bi-database-fill"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         MAIN DASHBOARD GRID
+    ================================== -->
+
+    <section class="dashboard-main-grid">
+
+
+        <!-- LEFT PANEL: ANALYTICS -->
+
+        <div class="dashboard-panel analytics-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3 class="panel-title">Records Analytics</h3>
+
+                    <div class="panel-subtitle">
+                        Distribution of student and teacher records
+                    </div>
+                </div>
+
+                <div class="panel-heading-icon">
+                    <i class="bi bi-bar-chart-line-fill"></i>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-content">
+
+                <div class="analytics-chart-area">
+
+                    <div class="analytics-donut"
+                         id="analyticsDonut"
+                         data-students="{{ student_count }}"
+                         data-teachers="{{ teacher_count }}">
+
+                        <div class="donut-center">
+
+                            <div class="donut-number">
+                                {{ student_count|add:teacher_count }}
+                            </div>
+
+                            <div class="donut-label">
+                                TOTAL RECORDS
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-details">
+
+                    <div class="analytics-detail-title">
+                        Record Distribution
+                    </div>
+
+
+                    <div class="analytics-legend">
+
+                        <div class="legend-left">
+
+                            <span class="legend-dot"
+                                  style="background:#b7d96b;">
+                            </span>
+
+                            <span class="legend-name">Students</span>
+
+                        </div>
+
+                        <span class="legend-value">
+                            {{ student_count }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="analytics-legend">
+
+                        <div class="legend-left">
+
+                            <span class="legend-dot"
+                                  style="background:#303047;">
+                            </span>
+
+                            <span class="legend-name">Teachers</span>
+
+                        </div>
+
+                        <span class="legend-value">
+                            {{ teacher_count }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="analytics-divider"></div>
+
+
+                    <div class="analytics-summary">
+
+                        <i class="bi bi-info-circle-fill"></i>
+
+                        Current distribution of registered school records.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECENT RECORDS -->
+
+            <div class="recent-section">
+
+                <div class="recent-heading">
+
+                    <div>
+                        <h3 class="recent-title">
+                            Recently Added Records
+                        </h3>
+
+                        <div class="recent-caption">
+                            Latest student and teacher entries
+                        </div>
+                    </div>
+
+                    <i class="bi bi-clock-history"
+                       style="font-size:17px;color:#718c35;">
+                    </i>
+
+                </div>
+
+
+                <div class="recent-list">
+
+
+                    {% for student in recent_students %}
+
+                    {% if forloop.counter <= 3 %}
+
+                    <div class="recent-item">
+
+                        <div class="recent-avatar">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+
+                        <div class="recent-info">
+
+                            <div class="recent-name">
+
+                                {{ student.first_name }}
+
+                                {% if student.middle_name %}
+                                    {{ student.middle_name }}
+                                {% endif %}
+
+                                {{ student.last_name }}
+
+                            </div>
+
+                            <div class="recent-description">
+                                {{ student.student_id }} · {{ student.course }}
+                            </div>
+
+                        </div>
+
+                        <span class="recent-type">Student</span>
+
+                    </div>
+
+                    {% endif %}
+
+                    {% endfor %}
+
+
+
+                    {% for teacher in recent_teachers %}
+
+                    {% if forloop.counter <= 3 %}
+
+                    <div class="recent-item">
+
+                        <div class="recent-avatar teacher">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+
+                        <div class="recent-info">
+
+                            <div class="recent-name">
+
+                                {{ teacher.first_name }}
+
+                                {% if teacher.middle_name %}
+                                    {{ teacher.middle_name }}
+                                {% endif %}
+
+                                {{ teacher.last_name }}
+
+                            </div>
+
+                            <div class="recent-description">
+                                {{ teacher.teacher_id }} · {{ teacher.subject }}
+                            </div>
+
+                        </div>
+
+                        <span class="recent-type">Teacher</span>
+
+                    </div>
+
+                    {% endif %}
+
+                    {% endfor %}
+
+
+
+                    {% if not recent_students and not recent_teachers %}
+
+                    <div class="recent-empty">
+
+                        <i class="bi bi-inbox"></i>
+
+                        No student or teacher records available yet.
+
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT PANEL: CALENDAR + QUICK ACTIONS -->
+
+        <div class="dashboard-panel calendar-panel">
+
+
+            <!-- CALENDAR HEADER -->
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3 class="panel-title">Calendar</h3>
+
+                    <div class="panel-subtitle">
+                        Monthly date overview
+                    </div>
+                </div>
+
+                <div class="panel-heading-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+
+            </div>
+
+
+
+            <!-- CALENDAR NAVIGATION -->
+
+            <div class="calendar-navigation">
+
+                <div class="calendar-month" id="calendarMonth">
+                    Loading...
+                </div>
+
+                <div class="calendar-nav-buttons">
+
+                    <button type="button"
+                            class="calendar-nav-btn"
+                            id="previousMonth"
+                            aria-label="Previous month">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="calendar-nav-btn"
+                            id="nextMonth"
+                            aria-label="Next month">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CALENDAR DAYS -->
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+
+            <div class="calendar-today-note">
+
+                <i class="bi bi-calendar-check-fill"></i>
+
+                <span id="calendarToday">
+                    Today's date
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================
+                 QUICK ACTIONS
+                 NOW UNDER CALENDAR
+            ================================== -->
+
+            <div class="quick-actions-section">
+
+                <div class="quick-actions-heading">
+
+                    <div>
+
+                        <h3 class="quick-actions-title">
+                            Quick Actions
+                        </h3>
+
+                        <div class="quick-actions-caption">
+                            Frequently used tools
+                        </div>
+
+                    </div>
+
+                    <i class="bi bi-lightning-charge-fill"
+                       style="font-size:18px;color:#718c35;">
+                    </i>
+
+                </div>
+
+
+                <div class="quick-actions-grid">
+
+
+                    <!-- ADD STUDENT -->
+
+                    <a href="{% url 'student_create' %}"
+                       class="quick-action"
+                       title="Add Student">
+
+                        <i class="bi bi-person-plus-fill quick-action-icon"></i>
+
+                        <span class="quick-action-name">
+                            Add Student
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- STUDENT RECORDS -->
+
+                    <a href="{% url 'student_list' %}"
+                       class="quick-action"
+                       title="Student Records">
+
+                        <i class="bi bi-people-fill quick-action-icon"></i>
+
+                        <span class="quick-action-name">
+                            Students
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- ADD TEACHER -->
+
+                    <a href="{% url 'teacher_add' %}"
+                       class="quick-action"
+                       title="Add Teacher">
+
+                        <i class="bi bi-person-workspace quick-action-icon"></i>
+
+                        <span class="quick-action-name">
+                            Add Teacher
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- TEACHER RECORDS -->
+
+                    <a href="{% url 'teacher_list' %}"
+                       class="quick-action"
+                       title="Teacher Records">
+
+                        <i class="bi bi-person-vcard-fill quick-action-icon"></i>
+
+                        <span class="quick-action-name">
+                            Teachers
+                        </span>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</div>
+
+{% endblock %}
+
+
+
+{% block scripts %}
+
+<script>
+
+/* =====================================
+   RECORDS ANALYTICS
+===================================== */
+
+var analyticsDonut = document.getElementById("analyticsDonut");
+
+var studentTotal = Number(analyticsDonut.dataset.students);
+var teacherTotal = Number(analyticsDonut.dataset.teachers);
+
+var allRecords = studentTotal + teacherTotal;
+
+if (allRecords > 0) {
+
+    var studentPercentage = (studentTotal / allRecords) * 100;
+
+    analyticsDonut.style.background =
+        "conic-gradient(#b7d96b 0% " +
+        studentPercentage + "%, #303047 " +
+        studentPercentage + "% 100%)";
+
+} else {
+
+    analyticsDonut.style.background = "#ecece7";
+
+}
+
+
+
+/* =====================================
+   CALENDAR
+===================================== */
+
+var calendarDate = new Date();
+
+
+function displayCalendar() {
+
+    var year = calendarDate.getFullYear();
+    var month = calendarDate.getMonth();
+
+    var firstDay = new Date(year, month, 1).getDay();
+
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    var today = new Date();
+
+
+    var monthNames = [
+
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+
+    ];
+
+
+    var weekdays = [
+
+        "Sun", "Mon", "Tue", "Wed",
+        "Thu", "Fri", "Sat"
+
+    ];
+
+
+    document.getElementById("calendarMonth").textContent =
+        monthNames[month] + " " + year;
+
+
+    var calendarGrid = document.getElementById("calendarGrid");
+
+    calendarGrid.innerHTML = "";
+
+
+    /* WEEKDAY HEADINGS */
+
+    for (var i = 0; i < weekdays.length; i++) {
+
+        var weekday = document.createElement("div");
+
+        weekday.className = "calendar-weekday";
+
+        weekday.textContent = weekdays[i];
+
+        calendarGrid.appendChild(weekday);
+
+    }
+
+
+    /* EMPTY DAYS */
+
+    for (var i = 0; i < firstDay; i++) {
+
+        var emptyDay = document.createElement("div");
+
+        emptyDay.className = "calendar-day empty";
+
+        calendarGrid.appendChild(emptyDay);
+
+    }
+
+
+    /* MONTH DAYS */
+
+    for (var day = 1; day <= daysInMonth; day++) {
+
+        var dayElement = document.createElement("div");
+
+        dayElement.className = "calendar-day";
+
+        dayElement.textContent = day;
+
+
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+
+            dayElement.classList.add("today");
+
+        }
+
+
+        calendarGrid.appendChild(dayElement);
+
+    }
+
+
+    /* TODAY'S DATE */
+
+    document.getElementById("calendarToday").textContent =
+
+        "Today: " +
+        monthNames[today.getMonth()] +
+        " " +
+        today.getDate() +
+        ", " +
+        today.getFullYear();
+
+}
+
+
+
+/* =====================================
+   PREVIOUS MONTH
+===================================== */
+
+document.getElementById("previousMonth").addEventListener("click", function() {
+
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+
+    displayCalendar();
+
+});
+
+
+
+/* =====================================
+   NEXT MONTH
+===================================== */
+
+document.getElementById("nextMonth").addEventListener("click", function() {
+
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+
+    displayCalendar();
+
+});
+
+
+
+/* DISPLAY CALENDAR */
+
+displayCalendar();
+
+</script>
+
+{% endblock %}

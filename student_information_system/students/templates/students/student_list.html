@@ -1,0 +1,839 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}Student Information{% endblock %}
+{% block heading %}<h2>STUDENT INFORMATION</h2>{% endblock %}
+
+{% block extra_css %}
+<style>
+    .records-card {
+        background: #fff;
+        border: 1px solid #e9ebe5;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 5px 18px rgba(32,32,51,.04);
+    }
+
+    .records-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .records-heading h4 {
+        color: #202033;
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .records-heading p {
+        color: #858594;
+        font-size: 13px;
+        margin: 5px 0 0;
+    }
+
+    .btn-add-record {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 9px 16px;
+        background: #d5f47d;
+        color: #202033;
+        border: none;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .btn-add-record:hover {
+        background: #c5e968;
+        color: #202033;
+        transform: translateY(-1px);
+    }
+
+    .filter-area {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.5fr) 1fr 1fr auto;
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 22px;
+    }
+
+    .filter-group label {
+        display: block;
+        color: #555568;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .filter-group .form-control,
+    .filter-group .form-select {
+        min-height: 41px;
+        border: 1px solid #e4e5e9;
+        border-radius: 9px;
+        color: #303044;
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+    .filter-group .form-control:focus,
+    .filter-group .form-select:focus {
+        border-color: #b9d76a;
+        box-shadow: 0 0 0 3px rgba(213,244,125,.2);
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-filter,
+    .btn-reset {
+        min-height: 41px;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .btn-filter {
+        background: #202033;
+        color: #fff;
+        border: 1px solid #202033;
+    }
+
+    .btn-filter:hover {
+        background: #34344a;
+        color: #fff;
+    }
+
+    .btn-reset {
+        background: #f1f2ee;
+        color: #555568;
+        border: 1px solid #e5e6e0;
+    }
+
+    .btn-reset:hover {
+        background: #e7e9e1;
+        color: #202033;
+    }
+
+    .table-responsive {
+        border: 1px solid #e9eaf0;
+        border-radius: 12px;
+        overflow-x: auto;
+    }
+
+    .student-table {
+        width: 100%;
+        min-width: 850px;
+        margin: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .student-table thead th {
+        background: #202033;
+        color: #fff;
+        padding: 15px 14px;
+        border: none;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .student-table thead th:first-child {
+        border-top-left-radius: 10px;
+    }
+
+    .student-table thead th:last-child {
+        border-top-right-radius: 10px;
+    }
+
+    .student-table tbody td {
+        padding: 14px;
+        color: #555568;
+        font-size: 13px;
+        vertical-align: middle;
+        border-bottom: 1px solid #eeeeF2;
+    }
+
+    .student-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .student-table tbody tr:hover {
+        background: #fafbf7;
+    }
+
+    .student-name {
+        color: #202033;
+        font-weight: 700;
+    }
+
+    .student-id {
+        color: #77778a;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .year-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #f0f5df;
+        color: #53652b;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .action-buttons {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .btn-action {
+        width: 33px;
+        height: 33px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .btn-edit-record {
+        background: #eef2df;
+        color: #53652b;
+        border-color: #e2eacb;
+    }
+
+    .btn-edit-record:hover {
+        background: #dce9b7;
+        color: #35451b;
+    }
+
+    .btn-delete-record {
+        background: #fff0ef;
+        color: #c64e4e;
+        border-color: #f6dedd;
+    }
+
+    .btn-delete-record:hover {
+        background: #fbdcda;
+        color: #a52e2e;
+    }
+
+    .empty-state {
+        padding: 45px 20px !important;
+        text-align: center;
+        color: #858594 !important;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 30px;
+        margin-bottom: 10px;
+        color: #b6b6c2;
+    }
+
+    .empty-state strong {
+        display: block;
+        color: #454558;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .record-count {
+        color: #858594;
+        font-size: 12px;
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin: 0;
+    }
+
+    .pagination .page-link {
+        min-width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e8e9ed;
+        border-radius: 8px !important;
+        color: #555568;
+        font-size: 12px;
+        font-weight: 600;
+        background: #fff;
+    }
+
+    .pagination .page-link:hover {
+        background: #f0f5df;
+        color: #202033;
+    }
+
+    .pagination .active .page-link {
+        background: #202033;
+        border-color: #202033;
+        color: #fff;
+    }
+
+    .pagination .disabled .page-link {
+        color: #b9bac4;
+        background: #f8f8f8;
+    }
+
+    .modal-content {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(32,32,51,.16);
+    }
+
+    .modal-header {
+        padding: 20px 24px;
+        background: #202033;
+        color: #fff;
+        border: none;
+    }
+
+    .modal-title {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .modal-header .btn-close {
+        filter: invert(1);
+        opacity: .8;
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .modal-body label {
+        display: block;
+        margin-bottom: 7px;
+        color: #454558;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .modal-body .form-control,
+    .modal-body .form-select {
+        min-height: 41px;
+        border: 1px solid #e4e5e9;
+        border-radius: 9px;
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+    .modal-body .form-control:focus,
+    .modal-body .form-select:focus {
+        border-color: #b9d76a;
+        box-shadow: 0 0 0 3px rgba(213,244,125,.2);
+    }
+
+    .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid #eeeeF2;
+    }
+
+    .modal-footer .btn {
+        min-height: 38px;
+        padding: 8px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .btn-save {
+        background: #d5f47d;
+        color: #202033;
+        border: none;
+    }
+
+    .btn-save:hover {
+        background: #c5e968;
+        color: #202033;
+    }
+
+    .btn-cancel {
+        background: #f1f2ee;
+        color: #555568;
+        border: 1px solid #e5e6e0;
+    }
+
+    .btn-confirm-delete {
+        background: #c64e4e;
+        color: #fff;
+        border: none;
+    }
+
+    .btn-confirm-delete:hover {
+        background: #aa3838;
+        color: #fff;
+    }
+
+    .delete-message {
+        color: #666678;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .delete-record-name {
+        color: #202033;
+        font-weight: 700;
+    }
+
+    .field-error {
+        color: #c64e4e;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    @media (max-width: 900px) {
+        .filter-area {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .filter-buttons {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .records-card {
+            padding: 16px;
+        }
+
+        .records-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .filter-area {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-buttons {
+            grid-column: auto;
+        }
+
+        .table-footer {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="records-card">
+
+    <div class="records-heading">
+        <div>
+            <h4>Student Records</h4>
+            <p>Manage and organize student information.</p>
+        </div>
+
+        <button type="button"
+                class="btn-add-record"
+                id="addStudentButton"
+                data-bs-toggle="modal"
+                data-bs-target="#studentModal">
+            <i class="bi bi-plus-lg"></i>
+            Add Student
+        </button>
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <form method="GET" class="filter-area">
+
+        <div class="filter-group">
+            <label for="searchStudent">Search Student</label>
+            <input type="text"
+                   name="search"
+                   id="searchStudent"
+                   class="form-control"
+                   placeholder="Search name, ID, or email..."
+                   value="{{ search }}">
+        </div>
+
+        <div class="filter-group">
+            <label for="courseFilter">Course</label>
+            <select name="course" id="courseFilter" class="form-select">
+                <option value="">All Courses</option>
+                {% for course in courses %}
+                    <option value="{{ course }}"
+                        {% if selected_course == course %}selected{% endif %}>
+                        {{ course }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="yearFilter">Year Level</label>
+            <select name="year_level" id="yearFilter" class="form-select">
+                <option value="">All Year Levels</option>
+                {% for year in year_levels %}
+                    <option value="{{ year }}"
+                        {% if selected_year_level == year|stringformat:"s" %}selected{% endif %}>
+                        Year {{ year }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-buttons">
+            <button type="submit" class="btn-filter">
+                <i class="bi bi-funnel"></i> Filter
+            </button>
+            <a href="{% url 'student_list' %}" class="btn-reset">
+                <i class="bi bi-arrow-counterclockwise"></i> Reset
+            </a>
+        </div>
+
+    </form>
+
+    <!-- STUDENT TABLE -->
+    <div class="table-responsive">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>STUDENT ID</th>
+                    <th>FULL NAME</th>
+                    <th>AGE</th>
+                    <th>EMAIL</th>
+                    <th>COURSE</th>
+                    <th>YEAR LEVEL</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in page_obj %}
+                    <tr>
+                        <td>
+                            <span class="student-id">{{ student.student_id }}</span>
+                        </td>
+
+                        <td>
+                            <span class="student-name">
+                                {{ student.first_name }}
+                                {% if student.middle_name %}{{ student.middle_name }} {% endif %}
+                                {{ student.last_name }}
+                            </span>
+                        </td>
+
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+
+                        <td>
+                            <span class="year-badge">
+                                Year {{ student.year_level }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <button type="button"
+                                        class="btn-action btn-edit-record edit-student-button"
+                                        title="Edit Student"
+                                        data-id="{{ student.id }}"
+                                        data-student-id="{{ student.student_id }}"
+                                        data-first-name="{{ student.first_name }}"
+                                        data-middle-name="{{ student.middle_name|default_if_none:'' }}"
+                                        data-last-name="{{ student.last_name }}"
+                                        data-age="{{ student.age }}"
+                                        data-email="{{ student.email }}"
+                                        data-course="{{ student.course }}"
+                                        data-year-level="{{ student.year_level }}"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#studentModal">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <button type="button"
+                                        class="btn-action btn-delete-record delete-student-button"
+                                        title="Delete Student"
+                                        data-id="{{ student.id }}"
+                                        data-name="{{ student.first_name }} {{ student.last_name }}"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteStudentModal">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <i class="bi bi-people"></i>
+                            <strong>No student records found</strong>
+                            Try changing your search or filter.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGINATION: ALWAYS VISIBLE -->
+    <div class="table-footer">
+
+        <div class="record-count">
+            Showing {{ page_obj.start_index|default:0 }}
+            to {{ page_obj.end_index|default:0 }}
+            of {{ page_obj.paginator.count }} student records
+        </div>
+
+        <nav aria-label="Student pagination">
+            <ul class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.previous_page_number }}&search={{ search|urlencode }}&course={{ selected_course|urlencode }}&year_level={{ selected_year_level|urlencode }}">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link"><i class="bi bi-chevron-left"></i></span>
+                    </li>
+                {% endif %}
+
+                {% for number in page_obj.paginator.page_range %}
+                    {% if page_obj.number == number %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ number }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?page={{ number }}&search={{ search|urlencode }}&course={{ selected_course|urlencode }}&year_level={{ selected_year_level|urlencode }}">
+                                {{ number }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% empty %}
+                    <li class="page-item active">
+                        <span class="page-link">1</span>
+                    </li>
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ page_obj.next_page_number }}&search={{ search|urlencode }}&course={{ selected_course|urlencode }}&year_level={{ selected_year_level|urlencode }}">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link"><i class="bi bi-chevron-right"></i></span>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+    </div>
+
+</div>
+
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="modal fade" id="studentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <form method="POST"
+                  action="{% url 'student_list' %}?search={{ search|urlencode }}&course={{ selected_course|urlencode }}&year_level={{ selected_year_level|urlencode }}">
+                {% csrf_token %}
+
+                <input type="hidden" name="modal_action" id="studentModalAction" value="add">
+                <input type="hidden" name="record_id" id="studentRecordId" value="">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="studentModalTitle">Add Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row g-3">
+                        {% for field in modal_form %}
+                            <div class="col-md-6">
+                                <label for="{{ field.id_for_label }}">
+                                    {{ field.label }}
+                                    {% if field.field.required %}
+                                        <span class="text-danger">*</span>
+                                    {% else %}
+                                        <span class="text-muted">(Optional)</span>
+                                    {% endif %}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    {% for error in modal_form.non_field_errors %}
+                        <div class="field-error mt-3">{{ error }}</div>
+                    {% endfor %}
+
+                    <small class="text-muted d-block mt-3">
+                        Fields marked with an asterisk (*) are required.
+                    </small>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-save">
+                        <i class="bi bi-check-lg me-1"></i> Save Student
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal fade" id="deleteStudentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form method="POST" action="{% url 'student_list' %}">
+                {% csrf_token %}
+                <input type="hidden" name="modal_action" value="delete">
+                <input type="hidden" name="record_id" id="deleteStudentId">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Deletion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="delete-message mb-0">
+                        Are you sure you want to delete
+                        <span class="delete-record-name" id="deleteStudentName"></span>?
+                        This action cannot be undone.
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-confirm-delete">
+                        <i class="bi bi-trash3 me-1"></i> Delete Student
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const studentModal = document.getElementById("studentModal");
+    const studentModalTitle = document.getElementById("studentModalTitle");
+    const studentModalAction = document.getElementById("studentModalAction");
+    const studentRecordId = document.getElementById("studentRecordId");
+
+    const addStudentButton = document.getElementById("addStudentButton");
+
+    addStudentButton.addEventListener("click", function () {
+        studentModalTitle.textContent = "Add Student";
+        studentModalAction.value = "add";
+        studentRecordId.value = "";
+
+        studentModal.querySelector("form").reset();
+    });
+
+    document.querySelectorAll(".edit-student-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+
+            studentModalTitle.textContent = "Edit Student";
+            studentModalAction.value = "edit";
+            studentRecordId.value = button.dataset.id;
+
+            document.getElementById("id_student_id").value = button.dataset.studentId;
+            document.getElementById("id_first_name").value = button.dataset.firstName;
+            document.getElementById("id_middle_name").value = button.dataset.middleName;
+            document.getElementById("id_last_name").value = button.dataset.lastName;
+            document.getElementById("id_age").value = button.dataset.age;
+            document.getElementById("id_email").value = button.dataset.email;
+            document.getElementById("id_course").value = button.dataset.course;
+            document.getElementById("id_year_level").value = button.dataset.yearLevel;
+
+        });
+    });
+
+    document.querySelectorAll(".delete-student-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+            document.getElementById("deleteStudentId").value = button.dataset.id;
+            document.getElementById("deleteStudentName").textContent = button.dataset.name;
+        });
+    });
+
+    {% if show_modal %}
+        studentModalTitle.textContent =
+            "{% if modal_action == 'edit' %}Edit Student{% else %}Add Student{% endif %}";
+
+        studentModalAction.value = "{{ modal_action }}";
+        studentRecordId.value = "{{ modal_record_id|default:'' }}";
+
+        new bootstrap.Modal(studentModal).show();
+    {% endif %}
+
+});
+</script>
+{% endblock %}
