@@ -1,0 +1,1032 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BGC System | School Information</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #b8dc72;
+            --green-dark: #779b3d;
+            --green-deep: #365329;
+            --green-light: #f1f6e9;
+            --black: #151715;
+            --text: #292d29;
+            --muted: #747b73;
+            --border: #e9ede5;
+            --background: #ffffff;
+            --light-bg: #f8faf5;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+
+
+/* =========================
+   NAVIGATION - REFINED UI
+========================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 9px 6%;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(20, 30, 20, 0.07);
+}
+
+.navbar .container-fluid {
+    max-width: 1380px;
+    min-height: 50px;
+    margin: auto;
+    padding: 0;
+}
+
+.navbar-collapse {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+}
+
+/* Navigation links container */
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0;
+    padding: 5px;
+    background: #f4f6f1;
+    border: 1px solid #e9ede5;
+    border-radius: 50px;
+}
+
+/* Individual links */
+.navbar .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 105px;
+    min-height: 42px;
+    padding: 10px 23px;
+    color: #737970;
+    background: transparent;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    transition: all .25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--black);
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .07);
+}
+
+/* Get Started positioning */
+.nav-button {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+}
+
+/* Get Started button */
+.btn-black {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 48px;
+    padding: 5px 7px 5px 23px;
+    color: white;
+    background: var(--black);
+    border: 1px solid var(--black);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    transition: all .25s ease;
+    box-shadow: 0 4px 13px rgba(0, 0, 0, .09);
+}
+
+.btn-black:hover {
+    color: white;
+    background: #303830;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .13);
+}
+
+.btn-black .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--black);
+    background: white;
+    border-radius: 50%;
+    font-size: 16px;
+    transition: transform .25s ease;
+}
+
+.btn-black:hover .arrow {
+    transform: rotate(45deg);
+}
+
+/* Mobile toggle */
+.navbar-toggler {
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 11px;
+    color: var(--black);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* Mobile responsive navigation */
+@media (max-width: 991px) {
+
+    .navbar {
+        padding: 9px 5%;
+    }
+
+    .navbar .container-fluid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        min-height: 44px;
+    }
+
+    .navbar-toggler {
+        display: block;
+        order: 2;
+    }
+
+    .navbar-collapse {
+        display: none;
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 13px;
+        padding: 15px 0 8px;
+    }
+
+    .navbar-collapse.show {
+        display: grid;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        width: 100%;
+        padding: 9px;
+        border-radius: 17px;
+    }
+
+    .navbar .nav-link {
+        width: 100%;
+        min-height: 43px;
+        justify-content: center;
+        padding: 10px 15px;
+    }
+
+    .nav-button {
+        justify-self: stretch;
+        justify-content: center;
+    }
+
+    .nav-button .btn-black {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero-section {
+            position: relative;
+            padding: 85px 7% 0;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(184, 220, 114, .15), transparent 27%),
+                linear-gradient(180deg, #fbfcf9 0%, #ffffff 100%);
+        }
+
+        .hero-container {
+            max-width: 1380px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 25px;
+            padding: 10px 17px;
+            color: var(--green-deep);
+            background: #edf5df;
+            border: 1px solid #e1edcf;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .hero-label i {
+            font-size: 15px;
+        }
+
+        .hero-content h1 {
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--black);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(43px, 5.5vw, 72px);
+            line-height: 1.13;
+            letter-spacing: -3.5px;
+            font-weight: 800;
+        }
+
+        .hero-content h1 span {
+            color: var(--green-dark);
+        }
+
+        .hero-content p {
+            max-width: 650px;
+            margin: 23px auto 30px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-light-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 51px;
+            padding: 13px 23px;
+            color: var(--black);
+            background: white;
+            border: 1px solid #e5e9e1;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all .25s ease;
+        }
+
+        .btn-light-outline:hover {
+            color: var(--green-deep);
+            background: var(--green-light);
+            border-color: #dce8cd;
+            transform: translateY(-3px);
+        }
+
+        .hero-image-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 1120px;
+            height: 390px;
+            margin: 65px auto 0;
+            overflow: hidden;
+            border-radius: 24px 24px 0 0;
+            background: #e9eee4;
+            box-shadow: 0 -5px 35px rgba(32, 48, 25, .06);
+        }
+
+        .hero-image-wrap img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 48%;
+        }
+
+        .hero-image-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                transparent 65%,
+                rgba(0, 0, 0, .12)
+            );
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================= */
+
+        .about-section {
+            padding: 105px 7%;
+            background: white;
+            scroll-margin-top: 85px;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .section-label {
+            display: inline-block;
+            margin-bottom: 13px;
+            color: var(--green-dark);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            margin: 0;
+            color: var(--black);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(30px, 3.5vw, 43px);
+            line-height: 1.25;
+            letter-spacing: -1.7px;
+            font-weight: 800;
+        }
+
+        .section-description {
+            max-width: 720px;
+            margin: 20px auto 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .about-divider {
+            width: 55px;
+            height: 4px;
+            margin: 28px auto 0;
+            background: var(--green);
+            border-radius: 20px;
+        }
+
+        /* =========================
+           FEATURES SECTION
+        ========================= */
+
+        .features-section {
+            padding: 100px 7%;
+            background: var(--light-bg);
+            border-top: 1px solid #f0f2ed;
+            border-bottom: 1px solid #f0f2ed;
+            scroll-margin-top: 85px;
+        }
+
+        .features-container {
+            max-width: 1380px;
+            margin: auto;
+        }
+
+        .features-heading {
+            margin-bottom: 55px;
+            text-align: center;
+        }
+
+        .feature-card {
+            position: relative;
+            height: 100%;
+            min-height: 260px;
+            padding: 34px 29px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            transition: all .3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: #d7e5c4;
+            box-shadow: 0 18px 40px rgba(42, 62, 32, .08);
+        }
+
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            margin-bottom: 27px;
+            color: var(--green-deep);
+            background: #eff6e6;
+            border: 1px solid #e6efd9;
+            border-radius: 16px;
+            font-size: 25px;
+            transition: all .3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            color: white;
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+        }
+
+        .feature-card h5 {
+            margin-bottom: 12px;
+            color: var(--black);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .feature-number {
+            position: absolute;
+            top: 29px;
+            right: 29px;
+            color: #d8dfd2;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           CALL TO ACTION
+        ========================= */
+
+        .cta-section {
+            padding: 95px 7%;
+        }
+
+        .cta-box {
+            position: relative;
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 25px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 10% 100%, rgba(184, 220, 114, .22), transparent 35%),
+                #f0f5e8;
+            border: 1px solid #e6eddc;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            max-width: 750px;
+            margin: 8px auto 0;
+            color: var(--black);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(28px, 3.5vw, 40px);
+            line-height: 1.3;
+            letter-spacing: -1.5px;
+            font-weight: 800;
+        }
+
+        .cta-box p {
+            max-width: 620px;
+            margin: 17px auto 28px;
+            color: #737b6d;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            padding: 28px 7%;
+            background: #151915;
+            color: #b7beb4;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: .2px;
+        }
+
+        .footer span {
+            color: #c3e18b;
+            font-weight: 700;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 991px) {
+
+            .navbar {
+                padding: 8px 5%;
+            }
+
+            .navbar .container-fluid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                min-height: 42px;
+            }
+
+            .navbar-toggler {
+                display: block;
+                order: 2;
+            }
+
+            .navbar-collapse {
+                display: none;
+                grid-template-columns: 1fr;
+                width: 100%;
+                padding: 15px 0 8px;
+                text-align: center;
+            }
+
+            .navbar-collapse.show {
+                display: grid;
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                gap: 4px;
+                width: 100%;
+                padding: 8px;
+                border-radius: 17px;
+            }
+
+            .navbar .nav-link {
+                width: 100%;
+                padding: 11px;
+            }
+
+            .nav-button {
+                justify-self: center;
+                margin-top: 12px;
+            }
+
+            .hero-section {
+                padding: 75px 5% 0;
+            }
+
+            .hero-image-wrap {
+                height: 330px;
+                margin-top: 50px;
+            }
+
+            .about-section,
+            .features-section {
+                padding: 80px 6%;
+            }
+
+            .cta-section {
+                padding: 75px 6%;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .hero-section {
+                padding: 60px 5% 0;
+            }
+
+            .hero-label {
+                padding: 9px 13px;
+                margin-bottom: 21px;
+                font-size: 9px;
+                letter-spacing: .8px;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+                letter-spacing: -2px;
+            }
+
+            .hero-content p {
+                margin: 19px auto 25px;
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                gap: 11px;
+            }
+
+            .hero-actions a {
+                width: 100%;
+                max-width: 290px;
+            }
+
+            .hero-image-wrap {
+                height: 230px;
+                margin-top: 40px;
+                border-radius: 16px 16px 0 0;
+            }
+
+            .about-section,
+            .features-section {
+                padding: 68px 6%;
+            }
+
+            .section-title {
+                font-size: 29px;
+                letter-spacing: -1px;
+            }
+
+            .section-description {
+                font-size: 14px;
+            }
+
+            .features-heading {
+                margin-bottom: 35px;
+            }
+
+            .feature-card {
+                min-height: auto;
+                padding: 28px 24px;
+            }
+
+            .feature-icon {
+                margin-bottom: 21px;
+            }
+
+            .cta-section {
+                padding: 55px 5%;
+            }
+
+            .cta-box {
+                padding: 50px 20px;
+                border-radius: 19px;
+            }
+
+            .cta-box h2 {
+                font-size: 27px;
+                letter-spacing: -.8px;
+            }
+
+            .cta-box p {
+                font-size: 14px;
+            }
+
+            .footer {
+                padding: 24px 6%;
+                font-size: 11px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+
+                </ul>
+
+                <div class="nav-button">
+                    <a href="{% url 'dashboard' %}" class="btn-black">
+                        Get Started
+                        <span class="arrow">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section" id="home">
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    BGC SCHOOL INFORMATION SYSTEM
+                </span>
+
+                <h1>
+                    School Records
+                    <span>Made Simple.</span>
+                </h1>
+
+                <p>
+                    A smarter way to organize student information.
+                    Manage student profiles, maintain records,
+                    and access important school information
+                    through one centralized system.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="{% url 'student_list' %}" class="btn-black">
+                        Explore Students
+                        <span class="arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </a>
+
+                    <a href="#features" class="btn-light-outline">
+                        Explore Features
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- SINGLE STATIC IMAGE -->
+
+            <div class="hero-image-wrap">
+                <img
+                    src="https://images.unsplash.com/photo-1741637335289-c99652d3155f?auto=format&fit=crop&w=2000&q=85"
+                    alt="Students walking by a campus building under a tree">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-container">
+
+            <span class="section-label">ABOUT OUR SYSTEM</span>
+
+            <h2 class="section-title">
+                A Better Way to Manage School Information
+            </h2>
+
+            <p class="section-description">
+                BGC Student Information System provides a centralized
+                platform for managing student and teacher records.
+                It helps organize school information through an
+                accessible and user-friendly interface.
+            </p>
+
+            <div class="about-divider"></div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features-section" id="features">
+
+        <div class="features-container">
+
+            <div class="features-heading">
+
+                <span class="section-label">WHAT WE OFFER</span>
+
+                <h2 class="section-title">
+                    Explore Our System Features
+                </h2>
+
+                <p class="section-description">
+                    Everything you need to keep school records
+                    organized, accessible, and easier to manage.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <span class="feature-number">01</span>
+                        <div class="feature-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h5>Student Management</h5>
+                        <p>
+                            Organize student profiles and maintain
+                            accurate student records in one place.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <span class="feature-number">02</span>
+                        <div class="feature-icon">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+                        <h5>Teacher Management</h5>
+                        <p>
+                            Manage teacher information and keep
+                            faculty records organized and updated.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <span class="feature-number">03</span>
+                        <div class="feature-icon">
+                            <i class="bi bi-grid-1x2-fill"></i>
+                        </div>
+                        <h5>Dashboard Overview</h5>
+                        <p>
+                            Access important school information
+                            through a clear and centralized dashboard.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <span class="feature-number">04</span>
+                        <div class="feature-icon">
+                            <i class="bi bi-folder-check"></i>
+                        </div>
+                        <h5>Record Management</h5>
+                        <p>
+                            Search, update, and maintain school
+                            information through organized records.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+
+        <div class="cta-box">
+
+            <span class="section-label">GET STARTED TODAY</span>
+
+            <h2>
+                Your School Records, All in One Place.
+            </h2>
+
+            <p>
+                Access the BGC System and manage your school's
+                information through one organized platform.
+            </p>
+
+            <a href="{% url 'dashboard' %}" class="btn-black">
+                Go to Dashboard
+                <span class="arrow">
+                    <i class="bi bi-arrow-up-right"></i>
+                </span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        Copyright © 2026
+        <span>BGC System</span>
+        - School Information. All Rights Reserved.
+    </footer>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ACTIVE NAVIGATION SCRIPT -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const navLinks = document.querySelectorAll('.navbar .nav-link');
+
+            navLinks.forEach(function (link) {
+
+                link.addEventListener('click', function () {
+
+                    navLinks.forEach(function (item) {
+                        item.classList.remove('active');
+                    });
+
+                    this.classList.add('active');
+
+                });
+
+            });
+
+            // Update active navigation while scrolling
+
+            const sections = document.querySelectorAll('#home, #about, #features');
+
+            window.addEventListener('scroll', function () {
+
+                let currentSection = 'home';
+
+                sections.forEach(function (section) {
+
+                    const sectionTop = section.offsetTop - 150;
+
+                    if (window.scrollY >= sectionTop) {
+                        currentSection = section.getAttribute('id');
+                    }
+
+                });
+
+                navLinks.forEach(function (link) {
+
+                    link.classList.remove('active');
+
+                    if (link.getAttribute('href') === '#' + currentSection) {
+                        link.classList.add('active');
+                    }
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

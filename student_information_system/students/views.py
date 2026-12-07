@@ -420,3 +420,5 @@ def dashboard(request):
             'recent_teachers': recent_teachers,
         }
     )
+def home(request):
+    return render(request, 'students/home.html')
